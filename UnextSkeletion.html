@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNEXT Education Cloud Solution Blueprint</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4eaf1 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .student-portal-section {
+            border: 4px solid;
+            border-image: linear-gradient(135deg, #3498db, #2ecc71, #9b59b6, #f39c12) 1;
+            border-radius: 16px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248, 250, 253, 0.95) 100%);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .student-portal-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2ecc71, #9b59b6, #f39c12);
+        }
+        
+        .student-portal-title {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .student-portal-title h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .student-portal-title h2 i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .student-portal-container {
+            display: flex;
+            gap: 30px;
+            min-height: 500px;
+        }
+        
+        .services-list {
+            flex: 0 0 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .service-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 5px solid;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+        }
+        
+        .service-item.active {
+            background: #f8f9fa;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transform: translateX(10px);
+        }
+        
+        .service-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            width: 100%;
+        }
+        
+        .service-title i {
+            margin-right: 12px;
+            font-size: 1.4rem;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .sub-services-panel {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #3498db;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sub-services-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .sub-services-header i {
+            margin-right: 12px;
+            font-size: 1.6rem;
+        }
+        
+        .sub-services-header h3 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .sub-service-list {
+            list-style-type: none;
+            flex-grow: 1;
+        }
+        
+        .sub-service-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-left: 4px solid;
+        }
+        
+        .sub-service-item:hover {
+            transform: translateX(5px);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .sub-service-item i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .integration-services {
+            border: 4px solid;
+            border-image: linear-gradient(135deg, #e74c3c, #f39c12, #1abc9c, #9b59b6) 1;
+            border-radius: 16px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248, 250, 253, 0.95) 100%);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .integration-services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12, #1abc9c, #9b59b6);
+        }
+        
+        .integration-title {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .integration-title h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .integration-title h2 i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .integration-flow {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .integration-flow i {
+            margin: 0 10px;
+            color: #7f8c8d;
+        }
+        
+        .integration-source, .integration-target {
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e1e8ed;
+            font-weight: 500;
+        }
+        
+        .integration-source {
+            background: #e3f2fd;
+            border-color: #3498db;
+        }
+        
+        .integration-target {
+            background: #e8f5e8;
+            border-color: #2ecc71;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .marketing-management {
+            border: 4px solid;
+            border-image: linear-gradient(135deg, #9b59b6, #e74c3c, #f39c12, #3498db) 1;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248, 250, 253, 0.95) 100%);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .marketing-management::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #9b59b6, #e74c3c, #f39c12, #3498db);
+        }
+        
+        .marketing-title {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .marketing-title h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .marketing-title h2 i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .marketing-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .marketing-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #9b59b6;
+            transition: all 0.3s ease;
+        }
+        
+        .marketing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .marketing-card h3 {
+            display: flex;
+            align-items: center;
+            color: #9b59b6;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .marketing-card h3 i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .marketing-card ul {
+            list-style-type: none;
+        }
+        
+        .marketing-card li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .marketing-card li i {
+            margin-right: 10px;
+            color: #9b59b6;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Color coding for services */
+        .academics-service {
+            border-left-color: #3498db;
+        }
+        
+        .academics-service .service-title {
+            color: #3498db;
+        }
+        
+        .examination-service {
+            border-left-color: #8e44ad;
+        }
+        
+        .examination-service .service-title {
+            color: #8e44ad;
+        }
+        
+        .document-service {
+            border-left-color: #f39c12;
+        }
+        
+        .document-service .service-title {
+            color: #f39c12;
+        }
+        
+        .library-service {
+            border-left-color: #2ecc71;
+        }
+        
+        .library-service .service-title {
+            color: #2ecc71;
+        }
+        
+        .case-service {
+            border-left-color: #9b59b6;
+        }
+        
+        .case-service .service-title {
+            color: #9b59b6;
+        }
+        
+        .payment-service {
+            border-left-color: #1abc9c;
+        }
+        
+        .payment-service .service-title {
+            color: #1abc9c;
+        }
+        
+        /* Sub-service colors */
+        .academics-sub .sub-service-item {
+            border-left-color: #3498db;
+            background-color: rgba(52, 152, 219, 0.08);
+        }
+        
+        .examination-sub .sub-service-item {
+            border-left-color: #8e44ad;
+            background-color: rgba(142, 68, 173, 0.08);
+        }
+        
+        .document-sub .sub-service-item {
+            border-left-color: #f39c12;
+            background-color: rgba(243, 156, 18, 0.08);
+        }
+        
+        .library-sub .sub-service-item {
+            border-left-color: #2ecc71;
+            background-color: rgba(46, 204, 113, 0.08);
+        }
+        
+        .case-sub .sub-service-item {
+            border-left-color: #9b59b6;
+            background-color: rgba(155, 89, 182, 0.08);
+        }
+        
+        .payment-sub .sub-service-item {
+            border-left-color: #1abc9c;
+            background-color: rgba(26, 188, 156, 0.08);
+        }
+        
+        .highlight {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .student-portal-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .services-list {
+                flex: 0 0 auto;
+            }
+            
+            .sub-services-panel {
+                min-height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .student-portal-title h2,
+            .integration-title h2,
+            .marketing-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            .service-title {
+                font-size: 1.1rem;
+            }
+            
+            .marketing-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UNEXT Education Cloud Solution Blueprint</h1>
+            <p class="subtitle">Comprehensive platform for student management and academic services</p>
+        </header>
+        
+        <!-- Marketing Management Section -->
+        <div class="marketing-management">
+            <div class="marketing-title">
+                <h2><i class="fas fa-bullhorn"></i> Marketing Management</h2>
+            </div>
+            
+            <div class="marketing-features">
+                <div class="marketing-card">
+                    <h3><i class="fas fa-bullseye"></i> Placement Campaigns</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Targeted placement communication</li>
+                        <li><i class="fas fa-check-circle"></i> Job opportunity announcements</li>
+                        <li><i class="fas fa-check-circle"></i> Career fair promotions</li>
+                    </ul>
+                </div>
+                
+                <div class="marketing-card">
+                    <h3><i class="fas fa-broadcast-tower"></i> Student Announcements</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Mass communication to students</li>
+                        <li><i class="fas fa-check-circle"></i> Important deadline notifications</li>
+                        <li><i class="fas fa-check-circle"></i> Event announcements</li>
+                        <li><i class="fas fa-check-circle"></i> Academic updates</li>
+                    </ul>
+                </div>
+                
+                <div class="marketing-card">
+                    <h3><i class="fas fa-file-contract"></i> Marksheet Distribution</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Digital marksheet delivery</li>
+                        <li><i class="fas fa-check-circle"></i> Student notification system</li>
+                    </ul>
+                </div>
+                
+                <div class="marketing-card">
+                    <h3><i class="fas fa-chart-line"></i> Result Declaration</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Automated result publication</li>
+                        <li><i class="fas fa-check-circle"></i> Student notification system</li>
+                        <li><i class="fas fa-check-circle"></i> Secure result access</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content - Side by Side Layout -->
+        <div class="main-content">
+            <!-- Student Portal Section -->
+            <div class="student-portal-section">
+                <div class="student-portal-title">
+                    <h2><i class="fas fa-laptop"></i> Student Portal & Services</h2>
+                </div>
+                
+                <div class="student-portal-container">
+                    <!-- Services List - Left Column -->
+                    <div class="services-list">
+                        <!-- Academics Management Service -->
+                        <div class="service-item academics-service active" onclick="showSubServices('academics')">
+                            <div class="service-title">
+                                <i class="fas fa-graduation-cap"></i>
+                                Academics Management
+                            </div>
+                        </div>
+                        
+                        <!-- Examination Management Service -->
+                        <div class="service-item examination-service" onclick="showSubServices('examination')">
+                            <div class="service-title">
+                                <i class="fas fa-file-alt"></i>
+                                Examination Management
+                            </div>
+                        </div>
+                        
+                        <!-- Document Management Service -->
+                        <div class="service-item document-service" onclick="showSubServices('document')">
+                            <div class="service-title">
+                                <i class="fas fa-file-download"></i>
+                                Document Management
+                            </div>
+                        </div>
+                        
+                        <!-- E-Library Service -->
+                        <div class="service-item library-service" onclick="showSubServices('library')">
+                            <div class="service-title">
+                                <i class="fas fa-book"></i>
+                                E-Library Access
+                            </div>
+                        </div>
+                        
+                        <!-- Case Management Service -->
+                        <div class="service-item case-service" onclick="showSubServices('case')">
+                            <div class="service-title">
+                                <i class="fas fa-tasks"></i>
+                                Case Management
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Processing Service -->
+                        <div class="service-item payment-service" onclick="showSubServices('payment')">
+                            <div class="service-title">
+                                <i class="fas fa-credit-card"></i>
+                                Payment Processing
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sub Services Panel - Right Column -->
+                    <div class="sub-services-panel">
+                        <div id="academics-sub" class="sub-services-content">
+                            <div class="sub-services-header">
+                                <i class="fas fa-graduation-cap" style="color: #3498db;"></i>
+                                <h3>Academics Management</h3>
+                            </div>
+                            <ul class="sub-service-list academics-sub">
+                                <li class="sub-service-item">
+                                    <i class="fas fa-book-open"></i>
+                                    Course management for current semester
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Semester planning and scheduling
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-tasks"></i>
+                                    Academic progress tracking
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    Course assignments
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div id="examination-sub" class="sub-services-content" style="display: none;">
+                            <div class="sub-services-header">
+                                <i class="fas fa-file-alt" style="color: #8e44ad;"></i>
+                                <h3>Examination Management</h3>
+                            </div>
+                            <ul class="sub-service-list examination-sub">
+                                <li class="sub-service-item">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    Re-registration for exams
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-redo"></i>
+                                    Re-evaluation of answer scripts
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-user-graduate"></i>
+                                    Re-sit exams for failed students
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    Exam scheduling and timetable
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-chart-bar"></i>
+                                    Result processing and publication
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div id="document-sub" class="sub-services-content" style="display: none;">
+                            <div class="sub-services-header">
+                                <i class="fas fa-file-download" style="color: #f39c12;"></i>
+                                <h3>Document Management</h3>
+                            </div>
+                            <ul class="sub-service-list document-sub">
+                                <li class="sub-service-item">
+                                    <i class="fas fa-file-certificate"></i>
+                                    Marksheets for all semesters
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-file-contract"></i>
+                                    Bonafide letters and certificates
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-receipt"></i>
+                                    Payment receipts and invoices
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-id-card"></i>
+                                    Student ID cards and verification
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-archive"></i>
+                                    Document archive and retrieval
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div id="library-sub" class="sub-services-content" style="display: none;">
+                            <div class="sub-services-header">
+                                <i class="fas fa-book" style="color: #2ecc71;"></i>
+                                <h3>E-Library Access</h3>
+                            </div>
+                            <ul class="sub-service-list library-sub">
+                                <li class="sub-service-item">
+                                    <i class="fas fa-search"></i>
+                                    Digital resource search and discovery
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-download"></i>
+                                    E-book and journal downloads
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-link"></i>
+                                    SSO with UNEXT E-Library system
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-bookmark"></i>
+                                    Personalized reading lists
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-clock"></i>
+                                    24/7 access to digital resources
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div id="case-sub" class="sub-services-content" style="display: none;">
+                            <div class="sub-services-header">
+                                <i class="fas fa-tasks" style="color: #9b59b6;"></i>
+                                <h3>Case Management</h3>
+                            </div>
+                            <ul class="sub-service-list case-sub">
+                                <li class="sub-service-item">
+                                    <i class="fas fa-plus-circle"></i>
+                                    Raise cases from the portal
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-eye"></i>
+                                    View all related cases
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-sync"></i>
+                                    Follow up and track cases
+                                </li>
+                            </ul>
+                            <div class="highlight">
+                                <i class="fas fa-lightbulb"></i> Users can raise cases from the portal, follow up, and view cases in bulk. Each user can see all cases related to them.
+                            </div>
+                        </div>
+                        
+                        <div id="payment-sub" class="sub-services-content" style="display: none;">
+                            <div class="sub-services-header">
+                                <i class="fas fa-credit-card" style="color: #1abc9c;"></i>
+                                <h3>Payment Processing</h3>
+                            </div>
+                            <ul class="sub-service-list payment-sub">
+                                <li class="sub-service-item">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    RazorPay Payment Process
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                    Fibe Loan Payment Process
+                                </li>
+                                <li class="sub-service-item">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                    TCPL Loan Payment Process
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Integration Services Section -->
+            <div class="integration-services">
+                <div class="integration-title">
+                    <h2><i class="fas fa-plug"></i> Integration Services</h2>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3><i class="fas fa-user-plus"></i> Student Creation</h3>
+                        <p>Student creation in Salesforce by Lead Square integration</p>
+                        <div class="integration-flow">
+                            <div class="integration-source">Lead Square</div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="integration-target">Salesforce</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <h3><i class="fas fa-money-check-alt"></i> Payment Creation</h3>
+                        <p>Payment of Semester 1 and Application Fee pushed from Lead Square to Salesforce</p>
+                        <div class="integration-flow">
+                            <div class="integration-source">Lead Square</div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="integration-target">Salesforce</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <h3><i class="fas fa-credit-card"></i> Financial Services</h3>
+                        <p>Payments connected from students via RazorPay integration</p>
+                        <div class="integration-flow">
+                            <div class="integration-source">Student Portal</div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="integration-target">RazorPay</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <h3><i class="fas fa-hand-holding-usd"></i> Loan Services</h3>
+                        <p>Integrated with FIBE and TCPL loan providers</p>
+                        <div class="integration-flow">
+                            <div class="integration-source">Portal</div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="integration-target">FIBE/TCPL</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <h3><i class="fas fa-user-shield"></i> Access Management</h3>
+                        <p>BrightSpace LMS and Lumen integrations with SSO</p>
+                        <div class="integration-flow">
+                            <div class="integration-source">Portal</div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="integration-target">BrightSpace/Lumen</div>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <h3><i class="fas fa-sync-alt"></i> Auto User Creation</h3>
+                        <p>Automatic user and course creation in BrightSpace when student gets created</p>
+                        <div class="integration-flow">
+                            <div class="integration-source">Salesforce</div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="integration-target">BrightSpace</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight" style="margin-top: 20px;">
+            <i class="fas fa-digital-tachograph"></i> Single sign-on with the UNEXT Eliberty system. Options in the portal redirect to Eliberty for seamless access.
+        </div>
+        
+        <div class="footer">
+            <p>UNEXT Education Cloud Solution Blueprint &copy; 2023</p>
+        </div>
+    </div>
+
+    <script>
+        // Show sub-services in the right panel
+        function showSubServices(serviceType) {
+            // Hide all sub-service contents
+            document.querySelectorAll('.sub-services-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // Show the selected sub-service content
+            document.getElementById(serviceType + '-sub').style.display = 'block';
+            
+            // Remove active class from all service items
+            document.querySelectorAll('.service-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to the clicked service item
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const modules = document.querySelectorAll('.module');
+            
+            modules.forEach(module => {
+                module.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                
+                module.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Add animation to list items on page load
+            const listItems = document.querySelectorAll('.sub-service-item');
+            listItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, 100 + index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
